@@ -1,0 +1,100 @@
+:root {
+  --color-brand-900: #04120d;
+  --color-brand-800: #064e3b;
+  --color-brand-700: #0b5d3b;
+  --color-brand-600: #0b6b43;
+  --color-brand-500: #17a068;
+  --color-brand-400: #0b7a4a;
+  --color-brand-neon: #22e07a;
+  --color-brand-neon-ink: #04210f;
+
+  --color-hero-mid: #0f6b45;
+  --color-hero-deep: #04281d;
+
+  --color-text-heading: #07140e;
+  --color-text-body: #3d514a;
+  --color-text-on-dark: #b6d6c4;
+  --color-text-on-dark-soft: #b9d9c8;
+  --color-text-tag-dark: #d9fbe8;
+
+  --color-bg: #ffffff;
+  --color-bg-alt: #eef2ef;
+  --color-bg-tint: #dcfce7;
+
+  --color-border: #dbe4de;
+  --color-border-field: #b9d3c3; /* inputs */
+  --color-border-dark: #1f7a52; /* bordas em fundo escuro */
+
+  --color-glow-soft: rgba(34, 224, 122, 0.22);
+  --color-glow-strong-1: rgba(34, 224, 122, 0.28);
+  --color-glow-strong-2: rgba(15, 107, 69, 0.65);
+  --color-glow-grid: rgba(34, 224, 122, 0.08);
+  --color-glow-cta: rgba(34, 224, 122, 0.35);
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+  --space-6xl: 72px;
+
+  --padding-container: 24px;
+  --padding-section: 72px;
+  --padding-card: 24px;
+  --padding-cta: 48px;
+  --padding-button: 0 24px;
+  --padding-tag: 6px 12px;
+  --padding-field: 12px 16px;
+  --padding-nav: 16px;
+
+  --container-width: 1160px;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-subtle:
+    0 1px 2px rgba(4, 18, 13, 0.06), 0 1px 3px rgba(4, 18, 13, 0.08);
+  --shadow-card:
+    0 4px 12px rgba(4, 18, 13, 0.08), 0 2px 4px rgba(4, 18, 13, 0.06);
+  --shadow-elevated:
+    0 16px 40px rgba(4, 18, 13, 0.18), 0 4px 12px rgba(4, 18, 13, 0.1);
+  --shadow-button: 0 4px 14px rgba(11, 107, 67, 0.35);
+  --shadow-glow: 0 0 32px rgba(34, 224, 122, 0.18);
+
+  --font-base: Inter, system-ui, sans-serif;
+
+  --text-h1: clamp(2.25em, 5vw, 3.625em);
+  --text-h2: clamp(1.75em, 3.4vw, 2.5em);
+  --text-h3: 1.75em;
+
+  --text-subtitle: 1.125em;
+  --text-card-title: 1.125em;
+  --text-logo: 1.25em;
+
+  --text-body-lg: 1.125em;
+  --text-body: 1em;
+  --text-body-sm: 0.9375em;
+  --text-small: 0.875em;
+  --text-tag: 0.75em;
+
+  --line-height-tight: 1.08;
+  --line-height-base: 1.5;
+  --letter-spacing-title: -0.02em;
+  --letter-spacing-tag: 0.06em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  
+}
