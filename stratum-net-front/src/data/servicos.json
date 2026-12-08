@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "titulo": "Suporte técnico",
+        "categoria": "Suporte",
+        "ativo": true,
+        "icone": "headset",
+        "descricao": "Atendimento remoto e presencial para resolver falhas de conexão, lentidão e quedas com rapidez.",
+        "link": {
+            "texto": "Saiba mais",
+            "rota": "/servicos/suporte-tecnico"
+        }
+    },
+    {
+        "id": 2,
+        "titulo": "Instalação de redes",
+        "categoria": "Infraestrutura",
+        "ativo": true,
+        "icone": "roteador",
+        "descricao": "Cabeamento estruturado, racks, access points e Wi-Fi com cobertura planejada.",
+        "link": {
+            "texto": "Saiba mais",
+            "rota": "/servicos/instalacao-de-redes"
+        }
+    },
+    {
+        "id": 3,
+        "titulo": "Configuração",
+        "categoria": "Redes",
+        "ativo": true,
+        "icone": "engrenagem",
+        "descricao": "Roteadores, switches, firewall, VLANs, VPN e QoS ajustados ao seu ambiente.",
+        "link": {
+            "texto": "Saiba mais",
+            "rota": "/servicos/configuracao"
+        }
+    },
+    {
+        "id": 4,
+        "titulo": "Manutenção",
+        "categoria": "Suporte",
+        "ativo": true,
+        "icone": "chave",
+        "descricao": "Preventiva e corretiva, com revisões periódicas, atualização de firmware e relatórios.",
+        "link": {
+            "texto": "Saiba mais",
+            "rota": "/servicos/manutencao"
+        }
+    },
+    {
+        "id": 5,
+        "titulo": "Dispositivos inteligentes",
+        "categoria": "IoT e Automação",
+        "ativo": true,
+        "icone": "iot",
+        "descricao": "Câmeras IP, fechaduras, sensores e automação integrados com segurança.",
+        "link": {
+            "texto": "Saiba mais",
+            "rota": "/servicos/dispositivos-inteligentes"
+        }
+    },
+    {
+        "id": 6,
+        "titulo": "Monitoramento e segurança",
+        "categoria": "Segurança",
+        "ativo": true,
+        "icone": "escudo",
+        "descricao": "Alertas 24/7, backup de configurações e boas práticas contra ameaças.",
+        "link": {
+            "texto": "Saiba mais",
+            "rota": "/servicos/monitoramento-e-seguranca"
+        }
+    }
+]

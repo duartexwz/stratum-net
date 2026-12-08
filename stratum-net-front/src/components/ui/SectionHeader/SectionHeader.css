@@ -1,0 +1,23 @@
+.title-section{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: var(--space-6) 0;
+}
+.subtitle{
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-lg)
+}
+
+.title-section h2{
+    font-size: var(--fs-3xl);
+    color: var(--color-text);
+}
+
+.title-section p{
+    font-size: var(--fs-lg);
+    color: var(--color-text-muted);
+}

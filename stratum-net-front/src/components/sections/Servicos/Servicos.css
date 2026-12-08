@@ -1,0 +1,49 @@
+#servicos{
+    margin-top: 130px;
+}
+
+.container-servicos{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-7) 0;
+}
+
+.cards-servicos{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.search-badges{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    padding: var(--space-6) 0;
+}
+
+.filtro{ 
+    border: 2px solid var(--color-border);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--fs-base);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    background-color: var(--color-bg)
+}
+
+.filtro:hover{
+    background-color: var(--sn-green-100);
+    border: 2px solid var(--color-accent);
+}
+
+.filtro.active-filter{
+    background-color: var(--color-primary-active);
+    color: var(--color-surface);
+    border: 2px solid var(--color-primary-active);
+    transition: var(--transition)
+}

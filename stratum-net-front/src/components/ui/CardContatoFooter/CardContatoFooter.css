@@ -1,0 +1,46 @@
+.card-contato-footer{
+    width: 100%;
+    height: auto;
+    padding: var(--space-5) var(--space-4);
+    background-color: var(--color-bg-dark);
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: var(--radius-lg);
+}
+
+.info-contato-footer{
+    width: 50%;
+    line-height: var(--lh-base)
+}
+
+.info-contato-footer h3{
+    color: var(--color-surface);
+    font-size: var(--fs-2xl);
+}
+
+.info-contato-footer p{
+    color: var(--sn-green-100);
+    font-size: var(--fs-sm);
+}
+
+
+
+
+.btn-cta-orcamento-footer {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+    border: 3px solid var(--color-accent);
+    cursor: pointer;
+    padding: var(--space-4) var(--space-7);
+    font-size: var(--fs-base);
+    border-radius: var(--radius-lg);
+    font-weight: var(--fw-semibold);
+    font-family: var(--font-sans);
+}
+
+.btn-cta-orcamento-footer:hover{
+    background-color: var(--sn-green-600);
+    border: 3px solid var(--sn-green-600);
+}
