@@ -1,0 +1,94 @@
+#navbar {
+    border-bottom: 1px solid var(--sn-gray-300);
+    background-color: var(--color-bg);
+}
+
+.navigation {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1.3fr 2fr 1fr ;
+    padding: var(--space-2) 0;
+    
+}
+
+.logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.container-logo {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    width: 45px;
+    height: 45px;
+}
+
+.container-logo img {
+    object-fit: contain;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.logo h3 {
+    font-family: var(--font-sans);
+    font-size: var(--fs-2xl);
+    color: var(--color-text);
+}
+
+#net{
+    color: var(--color-accent);
+}
+
+.navegacao-links{
+    display: flex;
+    align-items: center;
+}
+
+.nav-links{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    font-size: var(--fs-sm);
+}
+
+.nav-item{
+    text-decoration: none;
+    color: var(--color-text);
+    padding: var(--space-1) 0;
+}
+
+.nav-item:hover{
+    color: var(--sn-green-600);
+}
+
+.nav-item.active{
+    color: var(--sn-green-600);
+    border-bottom: 3px solid var(--sn-green-600);
+    font-weight: var(--fw-semibold);
+}
+
+.button-contato{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+}
+
+.contato{
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-md);
+    border: none;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-family: var(--font-sans);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}
+.contato:hover{
+    background-color: var(--color-primary-hover);
+}
