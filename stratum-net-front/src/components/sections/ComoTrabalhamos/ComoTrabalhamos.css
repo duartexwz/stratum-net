@@ -43,3 +43,49 @@
     justify-content: center;
     background-color: var(--color-primary);
 }
+
+.nosso-compromisso{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    padding: var(--space-3)
+}
+
+.container-compromisso{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    justify-content: space-around;   
+}
+
+.compromisso-item{
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-2);
+    background-color: var(--color-bg);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+
+.conteudo-compromisso{
+    line-height: var(--lh-base);
+}
+.conteudo-compromisso h4{
+    font-size: var(--fs-xl);
+    color: var(--color-primary-active);
+}
+
+.badge-icon {
+    color: var(--color-primary-active);
+}
+
+.conteudo-compromisso p{
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+}
