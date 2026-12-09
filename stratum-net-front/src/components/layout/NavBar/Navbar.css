@@ -1,6 +1,11 @@
 #navbar {
     border-bottom: 1px solid var(--sn-gray-300);
     background-color: var(--color-bg);
+    top: 0;
+    z-index: 9999;
+    position: fixed;
+    left: 0;
+    right: 0;
 }
 
 .navigation {
@@ -9,7 +14,6 @@
     display: grid;
     grid-template-columns: 1.3fr 2fr 1fr ;
     padding: var(--space-2) 0;
-    
 }
 
 .logo {

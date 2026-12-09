@@ -1,9 +1,29 @@
 import SectionsPage from "../../layout/Sections";
 import SectionHeader from "../../ui/SectionHeader/SectionHeader";
 import ComoTrabalhamosCard from "../../ui/ComoTrabalhamosCard/ComoTrabalhamosCard.jsx";
+import CardContatoFooter from "../../ui/CardContatoFooter/CardContatoFooter.jsx";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import "./ComoTrabalhamos.css";
 
+export default function ComoTrablhamos() {
+    const etapas = [1, 2, 3, 4, 5]
 
-export default function ComoTrablhamos(){
+    const compromissos = [
+        {
+            titulo: "Garantia de serviço",
+            descricao: "Todo serviço entregue com garantia por escrito.",
+        },
+        {
+            titulo: "Documentação completa",
+            descricao: "Mapa da rede, senhas e configurações organizados.",
+        },
+        {
+            titulo: "Atendimento com SLA",
+            descricao: "Prazos de resposta definidos em contrato.",
+        },
+    ]
+
     return (
         <>
             <SectionsPage id="comoTrabalhamos">
@@ -15,9 +35,26 @@ export default function ComoTrablhamos(){
                     />
                     <div className="container-cards">
                         <div className="container-numeracao">
-                            
+                            {etapas.map((numero) => (
+                                <div key={numero} className="circulo-numero">
+                                    {numero}
+                                </div>
+                            ))}
                         </div>
                         <ComoTrabalhamosCard />
+                    </div>
+                    <div className="nosso-compromisso">
+                        <SectionHeader
+                            subtitulo="NOSSO COMPROMISSO"
+                            titulo=""
+                        />
+                        {compromissos.map((item) => (
+                            <div key={item} className="compromisso-item">
+                                <div className="badge-icon" aria-hidden="true">
+                                    Font
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </SectionsPage>
