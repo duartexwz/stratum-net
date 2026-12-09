@@ -119,3 +119,12 @@ body {
   margin: 0 auto;
   padding: 0;
 }
+
+
+.nav-item:hover, .contato:hover,
+.btn-cta-orcamento:hover, .btn-cta-servicos:hover,
+.filtro:hover, .card-serviços:hover, .ver-mais:hover,
+.btn-cta-orcamento-footer:hover{
+  transform: var(--lift);
+  transition: var(--ease)
+}

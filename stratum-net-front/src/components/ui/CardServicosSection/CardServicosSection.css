@@ -10,6 +10,12 @@
     box-shadow: var(--shadow-md);
     background-color: var(--color-bg)
 }
+.card-servicos:hover{
+    border: 1px solid var(--color-primary-active);
+    transition: var(--ease);
+    transform: var(--lift);
+    cursor: pointer;
+}
 
 .card-icon{
     width: 50px;
