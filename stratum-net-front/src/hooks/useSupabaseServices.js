@@ -1,4 +1,3 @@
-import { supabase } from "../services/supabaseServices.js"
 import { useEffect, useState, useCallback } from "react";
 import { supabaseServices } from "../services/supabaseServices.js"
 

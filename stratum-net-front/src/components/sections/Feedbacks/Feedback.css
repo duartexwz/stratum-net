@@ -1,0 +1,235 @@
+.container-feedbacks {
+  display: grid;
+  grid-template-columns: 280px repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  align-items: stretch;
+  padding: var(--space-6) 0;
+}
+
+/* --- CARD ESCURO DE RESUMO (ESQUERDA) --- */
+.card-resumo-avaliacao {
+  background-color: #032215;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nota-destaque {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.nota-numero {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.nota-total {
+  font-size: 1.25rem;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.estrelas-resumo {
+  display: flex;
+  gap: 0.35rem;
+  color: #f59e0b;
+  font-size: 1.15rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.texto-resumo h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.texto-resumo p {
+  font-size: 0.85rem;
+  color: #d1d5db;
+  line-height: 1.45;
+}
+
+.btn-todas-avaliacoes {
+  margin-top: 2rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background-color: #10b981;
+  color: #032215;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-todas-avaliacoes:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+}
+
+/* --- CARDS DE DEPOIMENTO (DIREITA) --- */
+.card-feedback {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.icone-aspas {
+  color: #10b981;
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.fb-estrelas {
+  display: flex;
+  gap: 0.25rem;
+  color: #f59e0b;
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.comentario p {
+  font-size: 0.92rem;
+  color: #374151;
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+}
+
+/* Empurra os dados do cliente sempre para a base do card */
+.dados-cliente {
+  margin-top: auto;
+  padding-top: 1.15rem;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.inicial {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #d1fae5;
+  color: #065f46;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dados-principais h5 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.dados-principais p {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0.15rem 0 0;
+}
+
+/* --- ESTADOS DE CARREGAMENTO E ERRO --- */
+.carregando-feedback,
+.erro-carregamento {
+  max-width: 480px;
+  margin: var(--space-7) auto 0;
+  padding: var(--space-7) var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+/* Ícone de Loading (Verde StratumNet) */
+.icon-carregando {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background-color: var(--sn-green-50);
+  border: 1px solid var(--sn-green-200);
+  color: var(--color-primary);
+  font-size: var(--fs-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-carregando h3 {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.info-carregando p {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+}
+
+/* Card e Ícone de Erro (Semântica Danger) */
+.erro-carregamento {
+  border-color: rgba(220, 38, 38, 0.25);
+  background-color: #fef2f2;
+}
+
+.icon-erro {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  color: var(--sn-danger);
+  font-size: var(--fs-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-erro h3 {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.info-erro p {
+  font-size: var(--fs-sm);
+  color: var(--sn-gray-700);
+  line-height: var(--lh-base);
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 1100px) {
+  .container-feedbacks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .container-feedbacks {
+    grid-template-columns: 1fr;
+  }
+}
