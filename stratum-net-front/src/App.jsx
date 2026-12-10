@@ -3,6 +3,7 @@ import HeroPage from "./pages/Hero.jsx";
 import { BrowserRouter } from "react-router";
 import SectionServicos from "./components/sections/Servicos/Servicos.jsx";
 import ComoTrabalhamos from "./components/sections/ComoTrabalhamos/ComoTrablhamos.jsx";
+import Feeedback from "./components/sections/Feedbacks/Feedback.jsx"
 
 export default function App() {
     return (
