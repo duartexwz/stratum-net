@@ -46,15 +46,28 @@ export default function ComoTrablhamos() {
                     <div className="nosso-compromisso">
                         <SectionHeader
                             subtitulo="NOSSO COMPROMISSO"
-                            titulo=""
+                            titulo="Garantia e seguraça total"
                         />
+<<<<<<< HEAD
                         {compromissos.map((item) => (
                             <div key={item} className="compromisso-item">
                                 <div className="badge-icon" aria-hidden="true">
                                     <FontAwesomeIcon icon={faCheck} />
+=======
+                        <div className="container-compromisso">
+                            {compromissos.map((item) => (
+                                <div key={item} className="compromisso-item">
+                                    <div className="badge-icon" aria-hidden="true">
+                                        <FontAwesomeIcon icon={faCheck} />
+                                    </div>
+                                    <div className="conteudo-compromisso">
+                                        <h4>{item.titulo}</h4>
+                                        <p>{item.descricao}</p>
+                                    </div>
+>>>>>>> c1981834acbe4454062edfd9f263b868739ed311
                                 </div>
-                            </div>
-                        ))}
+                            ))}
+                        </div>
                     </div>
                 </div>
             </SectionsPage>
