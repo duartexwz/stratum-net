@@ -51,7 +51,7 @@ export default function ComoTrablhamos() {
                         {compromissos.map((item) => (
                             <div key={item} className="compromisso-item">
                                 <div className="badge-icon" aria-hidden="true">
-                                    Font
+                                    <FontAwesomeIcon icon={faCheck} />
                                 </div>
                             </div>
                         ))}
