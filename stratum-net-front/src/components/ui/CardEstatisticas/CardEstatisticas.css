@@ -6,7 +6,7 @@
     background-color: var(--color-bg);
     z-index: 999;
     position: absolute;
-    top: 93%;
+    top: 88%;
     box-shadow: var(--shadow-md);
     border-radius: var(--radius-lg);
     display: flex;

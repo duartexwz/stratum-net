@@ -9,8 +9,8 @@
 
 /* --- CARD ESCURO DE RESUMO (ESQUERDA) --- */
 .card-resumo-avaliacao {
-  background-color: #032215;
-  color: #ffffff;
+  background-color: var(--color-bg-dark);
+  color: var(--color-bg);
   border-radius: 16px;
   padding: 2rem 1.5rem;
   display: flex;

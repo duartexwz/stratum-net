@@ -1,0 +1,44 @@
+.container-contato {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: var(--space-8);
+  align-items: start;
+  padding: var(--space-3) 0;
+}
+
+.contato-coluna-esquerda {
+  display: flex;
+  flex-direction: column;
+}
+
+.contatos-stratum {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.contato-card {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.contato-stratum-dados {
+  line-height: var(--lh-base);
+}
+
+.contato-card h5 {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.contato-card p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}

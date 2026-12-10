@@ -1,3 +1,7 @@
+#comoTrabalhamos{
+    background-color: var(--sn-gray-100)
+}
+
 .como-trabalhamos-container{
     padding: var(--space-7) 0;
 }

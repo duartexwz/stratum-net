@@ -1,0 +1,17 @@
+[
+    {
+            "id": 1,
+            "titulo": "Garantia de serviço",
+            "descricao": "Todo serviço entregue com garantia por escrito."
+    },
+    {       
+            "id": 2,
+            "titulo": "Documentação completa",
+            "descricao": "Mapa da rede, senhas e configurações organizados."
+    },
+    {
+            "id": 3,
+            "titulo": "Atendimento com SLA",
+            "descricao": "Prazos de resposta definidos em contrato."
+    }
+]

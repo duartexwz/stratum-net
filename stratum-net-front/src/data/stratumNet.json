@@ -1,0 +1,23 @@
+{
+  "contatos": [
+    { "tipo": "Whatsapp", "valor": "(61) 98417-1546", "numeroLimpo": "5561984171546" },
+    { "tipo": "Whatsapp", "valor": "(61) 98409-2729", "numeroLimpo": "5561984092729" },
+    { "tipo": "Email", "valor": "stratumnet.suporte@gmail.com" },
+    { "tipo": "Endereço", "valor": "Seg a sex, 8 às 18" }
+  ],
+  "servicos": [
+    "Infraestrutura de Redes",
+    "Suporte Técnico",
+    "Consultoria / Projeto",
+    "Cabeamento Estruturado"
+  ],
+  "formulario": {
+    "titulo": "Solicite seu orçamento",
+    "subtitulo": "Campos com * são obrigatórios.",
+    "textoBotao": "Enviar solicitação",
+    "textoEnviando": "Enviando...",
+    "avisoLgpd": "Seus dados são usados apenas para contato (LGPD).",
+    "msgSucesso": "Solicitação enviada! Entraremos em contato em breve.",
+    "msgErro": "Ocorreu um erro ao enviar. Tente novamente ou chame no WhatsApp ao lado."
+  }
+}
