@@ -1,49 +1,71 @@
-#servicos{
-    margin-top: 80px;
+#servicos.section-servicos {
+  padding: clamp(72px, 9vw, 120px) 0;
+  position: relative;
 }
 
-.container-servicos{
-    width: 100%;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    padding: var(--space-7) 0;
+#servicos.section-servicos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(45% 40% at 90% 0%, rgb(var(--glow) / 0.07), transparent 70%);
+  pointer-events: none;
 }
 
-.cards-servicos{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+.container-servicos {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
 }
 
-.search-badges{
-    width: 100%;
-    height: auto;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    padding: var(--space-6) 0;
+.search-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.filtro{ 
-    border: 2px solid var(--color-border);
-    padding: var(--space-2) var(--space-4);
-    font-size: var(--fs-base);
-    border-radius: var(--radius-pill);
-    color: var(--color-text-muted);
-    cursor: pointer;
-    background-color: var(--color-bg)
+.filtro {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--sn-gray-200);
+  background: var(--color-surface);
+  color: var(--sn-gray-700);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: all 0.3s var(--ease);
 }
 
-.filtro:hover{
-    background-color: var(--sn-green-100);
-    border: 2px solid var(--color-accent);
+.filtro:hover {
+  border-color: var(--brand);
+  color: var(--brand-strong);
+  transform: translateY(-1px);
 }
 
-.filtro.active-filter{
-    background-color: var(--color-primary-active);
-    color: var(--color-surface);
-    border: 2px solid var(--color-primary-active);
-    transition: var(--transition)
+.filtro.active-filter {
+  background: linear-gradient(135deg, var(--sn-green-500), var(--sn-green-700));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+
+.cards-servicos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.cards-servicos > div {
+  display: flex;
+}
+
+@media (max-width: 980px) {
+  .cards-servicos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .cards-servicos {
+    grid-template-columns: 1fr;
+  }
 }

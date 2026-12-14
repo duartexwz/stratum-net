@@ -1,0 +1,7 @@
+.custom-cursor {
+  opacity: 0;
+}
+
+html.has-cursor .custom-cursor {
+  opacity: 1;
+}

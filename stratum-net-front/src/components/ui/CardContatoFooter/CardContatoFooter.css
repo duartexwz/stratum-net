@@ -1,47 +1,56 @@
-.card-contato-footer{
-    width: 100%;
-    height: auto;
-    padding: var(--space-5) var(--space-4);
-    background-color: var(--color-bg-dark);
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    justify-content: space-between;
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--space-6);
+.card-contato-footer {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px 34px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #04261a, #064e3b 70%);
+  border: 1px solid rgb(167 243 208 / 0.18);
+  color: #fff;
 }
 
-.info-contato-footer{
-    width: 50%;
-    line-height: var(--lh-base)
+.banner-glow {
+  position: absolute;
+  right: -8%;
+  top: -60%;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--glow) / 0.3), transparent);
+  pointer-events: none;
 }
 
-.info-contato-footer h3{
-    color: var(--color-surface);
-    font-size: var(--fs-2xl);
+.info-contato-footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 520px;
 }
 
-.info-contato-footer p{
-    color: var(--sn-green-100);
-    font-size: var(--fs-sm);
+.info-contato-footer h3 {
+  font-size: 1.4rem;
+  color: #fff;
 }
 
-
-
-
-.btn-cta-orcamento-footer {
-    background-color: var(--color-accent);
-    color: var(--color-text);
-    border: 3px solid var(--color-accent);
-    cursor: pointer;
-    padding: var(--space-4) var(--space-7);
-    font-size: var(--fs-base);
-    border-radius: var(--radius-lg);
-    font-weight: var(--fw-semibold);
-    font-family: var(--font-sans);
+.info-contato-footer p {
+  color: rgb(255 255 255 / 0.65);
+  font-size: 0.96rem;
 }
 
-.btn-cta-orcamento-footer:hover{
-    background-color: var(--sn-green-600);
-    border: 3px solid var(--sn-green-600);
+.banner-btn {
+  position: relative;
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(167 243 208 / 0.4);
+  color: #fff;
+}
+
+.banner-btn:hover {
+  background: rgb(255 255 255 / 0.16);
+  border-color: var(--mint);
+  color: #fff;
 }

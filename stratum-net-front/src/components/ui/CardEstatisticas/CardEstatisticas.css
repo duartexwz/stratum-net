@@ -1,41 +1,58 @@
-
-.estatisticas{
-    width: 1200px;
-    height: auto;
-    padding: var(--space-4) var(--space-4);
-    background-color: var(--color-bg);
-    z-index: 999;
-    position: absolute;
-    top: 93%;
-    box-shadow: var(--shadow-md);
-    border-radius: var(--radius-lg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-4);
-    border: 1px solid var(--color-border);
+.estatisticas {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 44px;
 }
 
-.card-estatisticas{
-    padding: var(--space-3);
-    width: 400px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--space-2);
-    border-right: 1px solid var(--color-border);
+.card-estatisticas {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.13);
+  backdrop-filter: blur(10px);
+  transition: transform 0.35s var(--ease), background-color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 
-.card-estatisticas h3{
-    color: var(--color-primary);
-    font-size: var(--fs-2xl);
+.card-estatisticas:hover {
+  transform: translateY(-4px);
+  background: rgb(255 255 255 / 0.11);
+  border-color: rgb(167 243 208 / 0.4);
 }
 
-.card-estatisticas p{
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
-.card-estatisticas.right{
-    border: none;
+
+.card-estatisticas p {
+  font-size: 0.85rem;
+  color: rgb(255 255 255 / 0.62);
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .estatisticas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .estatisticas {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card-estatisticas {
+    padding: 16px;
+  }
 }

@@ -1,0 +1,183 @@
+.form-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--sn-gray-200);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: box-shadow 0.4s var(--ease);
+}
+
+.form-card:hover {
+  box-shadow: 0 30px 70px -28px rgb(var(--glow) / 0.35);
+}
+
+.form-top-bar {
+  height: 5px;
+  background: linear-gradient(90deg, var(--sn-green-400), var(--sn-green-700) 45%, var(--sn-green-400));
+  background-size: 220% 100%;
+  animation: form-bar 7s ease-in-out infinite;
+}
+
+@keyframes form-bar {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.form-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(24px, 4vw, 38px);
+}
+
+.form-conteudo .title-section {
+  gap: 10px;
+  max-width: none;
+  margin-bottom: 6px;
+}
+
+.form-conteudo .title-section h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+
+.form-conteudo .title-section p {
+  font-size: 0.88rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--sn-gray-900);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--sn-gray-200);
+  background: var(--sn-gray-50);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--sn-gray-900);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 104px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--sn-gray-500);
+  opacity: 0.75;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(var(--glow) / 0.14);
+}
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236d8679' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  padding-right: 40px;
+}
+
+.input-erro {
+  border-color: var(--sn-danger) !important;
+  background: rgb(225 29 72 / 0.03) !important;
+}
+
+.mensagem-erro {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--sn-danger);
+  font-weight: 500;
+  animation: rise-in 0.35s var(--ease) both;
+}
+
+.btn-enviar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--sn-green-500), var(--sn-green-700));
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.btn-enviar:hover:not([disabled]) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -14px rgb(var(--glow) / 0.75);
+}
+
+.feedback-sucesso,
+.feedback-erro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  animation: rise-in 0.45s var(--ease) both;
+}
+
+.feedback-sucesso {
+  background: rgb(22 163 74 / 0.09);
+  border: 1px solid rgb(22 163 74 / 0.3);
+  color: var(--sn-success);
+}
+
+.feedback-erro {
+  background: rgb(225 29 72 / 0.06);
+  border: 1px solid rgb(225 29 72 / 0.3);
+  color: var(--sn-danger);
+}
+
+.lgpd-aviso {
+  font-size: 0.76rem;
+  color: var(--sn-gray-500);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
