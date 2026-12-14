@@ -1,7 +1,7 @@
 import "./CardServicosSection.css"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons/faArrowRight";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 export default function CardServicosSection({icone, title, descricao}){
     return (

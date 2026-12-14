@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircle } from "@fortawesome/free-solid-svg-icons";
 import CardEstatisticas from "../components/ui/CardEstatisticas/CardEstatisticas.jsx"
 import CardEstatico from "../components/ui/CardEstatico/CardEstatico.jsx";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "./Hero.css"
 
 export default function HeroPage() {

@@ -1,20 +1,16 @@
 import Navbar from "./components/layout/NavBar/Navbar.jsx"
-import HeroPage from "./pages/Hero.jsx";
-import { BrowserRouter } from "react-router";
-import SectionServicos from "./components/sections/Servicos/Servicos.jsx";
-import ComoTrabalhamos from "./components/sections/ComoTrabalhamos/ComoTrablhamos.jsx";
-import Feedback from "./components/sections/Feedbacks/Feedback.jsx"
+import Home from "./pages/Home.jsx";
+import PoliticaPrivacidade from "./pages/PoliticaPrivacidade.jsx";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 export default function App() {
     return (
-        <>
-            <BrowserRouter>
-                <Navbar />
-                <HeroPage />
-                <SectionServicos />
-                <ComoTrabalhamos />
-                <Feedback />
-            </BrowserRouter>
-        </>
-    )
+        <BrowserRouter>
+            <Navbar />
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/privacidade" element={<PoliticaPrivacidade />} />
+            </Routes>
+        </BrowserRouter>
+    );
 }

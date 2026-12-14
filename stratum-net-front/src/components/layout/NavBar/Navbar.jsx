@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import SectionsPage from "../Sections.jsx";
 import logo from "../../../assets/LogoMarca.jpg"
 import "./Navbar.css"
@@ -16,11 +16,12 @@ export default function Navbar() {
                     </div>
                     <div className="navegacao-links">
                         <ul className="nav-links">
-                            <Link to="/home#home" className="nav-item active">Home</Link>
-                            <Link to="/home#servicos" className="nav-item">Serviços</Link>
-                            <Link to="/home#info" className="nav-item">Como trabalhamos</Link>
-                            <Link to="/home#faq" className="nav-item">FAQ</Link>
-                            <Link to="/home#feedbacks" className="nav-item">Feedbacks</Link>
+                            <Link to="/#home" className="nav-item active">Home</Link>
+                            <Link to="/#servicos" className="nav-item">Serviços</Link>
+                            <Link to="/#comoTrabalhamos" className="nav-item">Como trabalhamos</Link>
+                            <Link to="/#faq" className="nav-item">FAQ</Link>
+                            <Link to="/#feedbacks" className="nav-item">Feedbacks</Link>
+                            <Link to="/privacidade" className="nav-item">Política de Privacidade</Link>
                         </ul>
                     </div>
                     <div className="button-contato">
