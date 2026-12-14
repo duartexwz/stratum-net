@@ -1,0 +1,13 @@
+services:
+  frontend:
+    container_name: stratum-net-front
+    build:
+      context: ./stratum-net-front
+      dockerfile: Dockerfile
+    ports:
+      - "8003:5173"
+    env_file:
+      - ./stratum-net-front/.env
+    volumes:
+      - ./stratum-net-front/src:/app/src
+    restart: unless-stopped

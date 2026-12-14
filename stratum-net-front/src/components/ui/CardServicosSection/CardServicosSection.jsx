@@ -1,21 +1,35 @@
-import "./CardServicosSection.css"
+import "./CardServicosSection.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons/faArrowRight";
-import { Link } from "react-router";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
-export default function CardServicosSection({icone, title, descricao}){
-    return (
-        <div className="card-servicos">
-            <div className="card-icon">
-                <span className="badge-icon"><FontAwesomeIcon icon={icone} /></span>
-            </div>
-            <div className="info-servicos">
-                <h4>{title}</h4>
-                <p>{descricao}</p>
-            </div>
-            <div className="cta-ver-mais">
-                <Link to="/servicos" className="ver-mais">Saiba mais <FontAwesomeIcon icon={faArrowRight} /></Link>
-            </div>
-        </div>
-    )
+export default function CardServicosSection({ icone, title, descricao, categoria }) {
+  const scrollToContato = (e) => {
+    e.preventDefault();
+    const el = document.querySelector("#contato");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <article className="card card-servicos">
+      <span className="spot" aria-hidden="true" />
+      <div className="card-top">
+        <span className="card-icon" aria-hidden="true">
+          <FontAwesomeIcon icon={icone} />
+        </span>
+        {categoria && <span className="card-tag">{categoria}</span>}
+      </div>
+      <div className="info-servicos">
+        <h4>{title}</h4>
+        <p>{descricao}</p>
+      </div>
+      <div className="cta-ver-mais">
+        <a href="#contato" className="ver-mais" data-cursor="Saiba mais" onClick={scrollToContato}>
+          Saiba mais
+          <span className="seta" aria-hidden="true">
+            <FontAwesomeIcon icon={faArrowRight} />
+          </span>
+        </a>
+      </div>
+    </article>
+  );
 }

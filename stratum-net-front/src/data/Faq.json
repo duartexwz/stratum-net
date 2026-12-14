@@ -7,26 +7,26 @@
   {
     "id": 2,
     "pergunta": "Vocês atendem chamados de emergência?",
-    "resposta": "Sim, realizamos atendimentos emergenciais para restabelecer conexões críticas, corrigir falhas em servidores ou equipamentos de rede e resolver problemas urgentes de infraestrutura."
+    "resposta": "Sim. Realizamos atendimentos emergenciais para restabelecer conexões críticas, corrigir falhas em equipamentos de rede e resolver problemas urgentes de infraestrutura."
   },
   {
     "id": 3,
     "pergunta": "Trabalham com quais marcas e equipamentos?",
-    "resposta": "Trabalhamos com fabricantes líderes e homologados no mercado, como Ubiquiti (UniFi), MikroTik, Intelbras, TP-Link (Omada), Cisco, Furukawa e CommScope, garantindo estabilidade e suporte técnico."
+    "resposta": "Trabalhamos com fabricantes líderes e homologados no mercado, como Ubiquiti (UniFi), MikroTik, Intelbras, TP-Link (Omada), Cisco, Furukawa e CommScope."
   },
   {
     "id": 4,
     "pergunta": "Posso contratar manutenção recorrente?",
-    "resposta": "Sim, oferecemos planos de manutenção preventiva e corretiva mensal, incluindo monitoramento de rede, limpeza e organização de racks, atualização de firmware e suporte prioritário."
+    "resposta": "Sim. Oferecemos planos de manutenção preventiva e corretiva, incluindo monitoramento, organização de rack, atualização de firmware e suporte prioritário."
   },
   {
     "id": 5,
     "pergunta": "Configuram câmeras e automação residencial?",
-    "resposta": "Sim, realizamos a instalação e configuração completa de sistemas de CFTV (câmeras IP, DVRs e NVRs com acesso remoto) além de dispositivos de automação, como fechaduras eletrônicas, interfones inteligentes e sensores."
+    "resposta": "Sim. Realizamos a instalação e configuração de CFTV (câmeras IP, DVRs e NVRs com acesso remoto) e dispositivos de automação, como fechaduras eletrônicas, interfones inteligentes e sensores."
   },
   {
     "id": 6,
     "pergunta": "Como é feito o orçamento?",
-    "resposta": "Realizamos uma visita técnica ou avaliação detalhada da planta e das necessidades do ambiente para dimensionar pontos de rede, metragem de cabos e equipamentos, enviando uma proposta comercial transparente."
+    "resposta": "Fazemos uma avaliação técnica do ambiente e das necessidades para dimensionar pontos de rede, cabeamento e equipamentos. Em seguida, enviamos uma proposta clara e detalhada."
   }
 ]

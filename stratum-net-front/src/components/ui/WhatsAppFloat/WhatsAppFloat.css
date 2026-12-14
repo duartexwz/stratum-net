@@ -1,0 +1,9 @@
+.wa-float {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .wa-float {
+    display: grid;
+  }
+}

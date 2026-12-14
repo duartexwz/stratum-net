@@ -1,47 +1,60 @@
 import SectionsPage from "../../layout/Sections";
 import SectionHeader from "../../ui/SectionHeader/SectionHeader";
 import FormContato from "../../ui/FormContato/FormContato.jsx";
-import StratumNet from "../../../data/stratumNet.json"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPhone, faEnvelope, faClock } from "@fortawesome/free-solid-svg-icons";
+import dadosSite from "../../../data/stratumNet.json";
 import "./Contato.css";
 
-function obterIniciais(tipo = "") {
-    const partes = tipo.trim().split(" ");
-    if (partes.length === 1) return partes[0].substring(0, 2).toUpperCase();
-    return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+function iconeTipo(tipo) {
+  if (tipo === "WhatsApp") return faPhone;
+  if (tipo === "E-mail") return faEnvelope;
+  return faClock;
 }
 
-
 export default function Contato() {
-    const dados = StratumNet.contatos
+  const dados = dadosSite.contatos;
 
-    return (
-        <>
-            <SectionsPage id="contato">
-                <div className="container-contato">
-                    <div className="contato-coluna-esquerda">
-                        <SectionHeader
-                            titulo="Vamos conversar sobre a sua rede?"
-                            subtitulo="CONTATO"
-                            descricao="Conte o que você precisa e retornamos em até 2 horas úteis com os próximos passos."
-                        />
+  return (
+    <SectionsPage id="contato" className="section-contato">
+      <div className="container-contato">
+        <div className="contato-coluna-esquerda">
+          <SectionHeader
+            numero="05"
+            subtitulo="Contato"
+            titulo="Vamos conversar sobre a sua rede?"
+            descricao="Conte o que você precisa e retornamos em até 2 horas úteis com os próximos passos."
+          />
+          <div className="contatos-stratum">
+            {dados.map((item, index) => {
+              const isLink = item.numeroLimpo || item.tipo === "E-mail";
+              const href = item.numeroLimpo
+                ? `https://wa.me/${item.numeroLimpo}`
+                : item.tipo === "E-mail"
+                  ? `mailto:${item.valor}`
+                  : undefined;
+              const conteudo = (
+                <>
+                  <span className="contato-icon" aria-hidden="true"><FontAwesomeIcon icon={iconeTipo(item.tipo)} /></span>
+                  <span className="contato-stratum-dados">
+                    <strong>{item.tipo}</strong>
+                    <span>{item.valor}</span>
+                  </span>
+                </>
+              );
 
-                        <div className="contatos-stratum">
-                            {dados.map((item, index) => (
-                                <div className="contato-card" key={index}>
-                                    <div className="inicial">
-                                        <h4>{obterIniciais(item.tipo)}</h4>
-                                    </div>
-                                    <div className="contato-stratum-dados">
-                                        <h5>{item.tipo}</h5>
-                                        <p>{item.valor}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                <FormContato />
-                </div>
-            </SectionsPage>
-        </>
-    )
+              return isLink ? (
+                <a className="card contato-card" key={index} href={href} target={item.numeroLimpo ? "_blank" : undefined} rel={item.numeroLimpo ? "noopener noreferrer" : undefined} data-cursor={item.tipo}>
+                  {conteudo}
+                </a>
+              ) : (
+                <div className="card contato-card" key={index}>{conteudo}</div>
+              );
+            })}
+          </div>
+        </div>
+        <FormContato />
+      </div>
+    </SectionsPage>
+  );
 }

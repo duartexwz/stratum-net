@@ -1,23 +1,37 @@
-.title-section{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: var(--space-6) 0;
-}
-.subtitle{
-    color: var(--color-primary);
-    font-family: var(--font-mono);
-    font-weight: var(--fw-bold);
-    font-size: var(--fs-lg)
+.title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
 }
 
-.title-section h2{
-    font-size: var(--fs-3xl);
-    color: var(--color-text);
+.title-section .subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-strong);
 }
 
-.title-section p{
-    font-size: var(--fs-lg);
-    color: var(--color-text-muted);
+.title-section .subtitle::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--sn-gray-300);
+}
+
+.title-section h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 700;
+  color: var(--sn-gray-900);
+}
+
+.title-section p {
+  color: var(--sn-gray-700);
+  font-size: 1.05rem;
+  max-width: 620px;
 }
