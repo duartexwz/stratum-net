@@ -2,10 +2,6 @@ import { useState, useEffect } from "react";
 import SectionsPage from "../components/layout/Sections";
 import CardEstatisticas from "../components/ui/CardEstatisticas/CardEstatisticas.jsx";
 import CardEstatico from "../components/ui/CardEstatico/CardEstatico.jsx";
-<<<<<<< HEAD
-import { Link } from "react-router-dom";
-import "./Hero.css"
-=======
 import LivePanel from "../components/ui/LivePanel/LivePanel.jsx";
 import "./Hero.css";
 
@@ -22,7 +18,6 @@ const scrollTo = (e, id) => {
   const el = document.querySelector(id);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 };
->>>>>>> c346403a6c6aa071bc1225e08bb1430293b58056
 
 export default function HeroPage() {
   const [indice, setIndice] = useState(0);

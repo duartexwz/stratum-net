@@ -1,11 +1,7 @@
 import "./CardServicosSection.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-<<<<<<< HEAD
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons/faArrowRight";
 import { Link } from "react-router-dom";
-=======
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
->>>>>>> c346403a6c6aa071bc1225e08bb1430293b58056
 
 export default function CardServicosSection({ icone, title, descricao, categoria }) {
   const scrollToContato = (e) => {
