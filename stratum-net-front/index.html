@@ -18,14 +18,11 @@
     <meta name="theme-color" content="#f6faf7" />
     <meta name="description" content="Stratum Net - Infraestrutura de redes, Wi-Fi, suporte técnico e IoT para empresas e residências." />
     <title>Stratum Net | Redes, Suporte e Infraestrutura</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-xxxxxx"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-xxxxxx');
-    </script>
+    <!-- Google Analytics is configured via the React app (src/lib/analytics.js)
+     which uses the VITE_GA_MEASUREMENT_ID environment variable.
+     Configure this variable in your Vercel dashboard Settings > Environment Variables.
+     Example: VITE_GA_MEASUREMENT_ID=G-ABC123DEF456
+-->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

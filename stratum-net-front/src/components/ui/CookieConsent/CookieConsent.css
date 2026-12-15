@@ -1,0 +1,21 @@
+.cookie-consent-modal {
+  color: #333333;
+}
+
+.cookie-consent-modal p {
+  margin: 0 0 1rem;
+}
+
+.cookie-consent-modal div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cookie-consent-modal button {
+  flex: 1;
+}
+
+.cookie-consent-modal small {
+  display: block;
+  margin-top: 0.5rem;
+}

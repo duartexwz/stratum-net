@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { label: "Como trabalhamos", href: "#comoTrabalhamos" },
   { label: "Feedbacks", href: "#feedbacks" },
   { label: "FAQ", href: "#faq" },
+  { label: "Política de Privacidade", href: "#cookies-analytics" },
 ];
 
 export default function Navbar() {
