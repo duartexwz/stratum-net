@@ -23,10 +23,10 @@ export default function FormContato() {
   const { servicos, formulario } = dadosSite;
   const numeroLimpo = formData.telefone.replace(/\D/g, "");
 
-  const emailUrl = import.meta.env.VITE_EMAIL_PUBLIC_KEY;
   const serviceId = import.meta.env.VITE_EMAIL_SERVICE_ID;
   const templateId = import.meta.env.VITE_EMAIL_TEMPLATE_ID;
-  const webhookUrl = import.meta.env.VITE_WEBHOOK_CONTATO_URL;
+  const publicKey = import.meta.env.VITE_EMAIL_PUBLIC_KEY;
+  const emailApiUrl = import.meta.env.VITE_WEBHOOK_CONTATO_URL;
 
   useEffect(() => {
     if (!status) return;
@@ -94,33 +94,26 @@ export default function FormContato() {
     setEnviando(true);
     setStatus("");
 
-        try {
-      if (!serviceId || !templateId || !emailUrl) {
+    try {
+      if (!serviceId || !templateId || !publicKey) {
         throw new Error("Configuração de e-mail ausente");
       }
 
-      const emailPromise = fetch(webhookUrl, {
+      const response = await fetch(emailApiUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
           service_id: serviceId,
           template_id: templateId,
-          user_id: emailUrl,
+          user_id: publicKey,
           template_params: payload,
         }),
       });
 
-      const webhookPromise = webhookUrl
-        ? fetch(webhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          }).catch(() => null)
-        : Promise.resolve();
-
-      const [emailResponse] = await Promise.all([emailPromise, webhookPromise]);
-
-      if (!emailResponse.ok) {
+      if (!response.ok) {
         throw new Error("Falha no envio via e-mail");
       }
 
@@ -132,6 +125,7 @@ export default function FormContato() {
     } finally {
       setEnviando(false);
     }
+
   }
 
   return (
