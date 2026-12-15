@@ -115,7 +115,7 @@ const CookieConsent = () => {
         >
           Para mais informações, consulte nossa <a
             href="/politica-privacidade"
-            style={{ color: "#047857", textDecoration: "underline" }
+            style={{ color: "#047857", textDecoration: "underline" }}
           >
             Política de Privacidade
           </a>.
