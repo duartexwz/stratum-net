@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./CookieConsent.css"; // Certifique-se de importar o CSS
 
 const CookieConsent = () => {
   const consentKey = "stratum_net_cookie_consent";
@@ -18,25 +19,14 @@ const CookieConsent = () => {
     return stored ? stored.analytics : null;
   });
 
-  const acceptAnalytics = () => {
-    const data = { analytics: true, timestamp: new Date().toISOString() };
+  const handleConsent = (accepted) => {
+    const data = { analytics: accepted, timestamp: new Date().toISOString() };
     try {
       localStorage.setItem(consentKey, JSON.stringify(data));
     } catch (e) {
       console.error("Erro ao salvar consentimento de cookie:", e);
     }
-    setConsentGiven(true);
-    window.location.reload();
-  };
-
-  const rejectAnalytics = () => {
-    const data = { analytics: false, timestamp: new Date().toISOString() };
-    try {
-      localStorage.setItem(consentKey, JSON.stringify(data));
-    } catch (e) {
-      console.error("Erro ao salvar consentimento de cookie:", e);
-    }
-    setConsentGiven(false);
+    setConsentGiven(accepted);
     window.location.reload();
   };
 
@@ -45,77 +35,49 @@ const CookieConsent = () => {
   }
 
   return (
-    <div
-      className="cookie-consent-modal"
-      aria-role="alert"
-      style={{
-        position: "fixed",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        background: "#ffffff",
-        borderTop: "4px solid #047857",
-        padding: "1.5rem",
-        maxWidth: "calc(100% - 32px)",
-        margin: "auto",
-        boxShadow: "0 -2px 10px rgba(0,0,0,0.1)",
-        zIndex: 1000,
-        fontFamily: "system-ui, -apple-system, sans-serif",
-      }}
-    >
-      <div style={{ maxWidth: 600, margin: "0 auto" }}>
-        <p style={{ margin: "0 0 1rem", fontSize: "0.95rem", lineHeight: 1.5 }}>
-          Utilizamos cookies para melhorar a sua experiência no site. <strong>Cookies essenciais</strong> são necessários para o funcionamento básico do site. Também utilizamos <strong>cookies analíticos</strong> (Google Analytics) para entender como o site é utilizado e melhorar nossos serviços.
-        </p>
+    <div className="cookie-consent" role="region" aria-label="Consentimento de cookies">
+      <div className="cookie-consent-inner">
+        <div className="cookie-consent-content">
+          <div className="cookie-consent-title">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z" />
+            </svg>
+            <span>Sua privacidade</span>
+          </div>
 
-        <div style={{ display: "flex", justifyContent: "between", alignItems: "center", marginTop: "1rem" }}>
-          <button
-            onClick={rejectAnalytics}
-            style={{
-              background: "transparent",
-              border: "1px solid #e5e7eb",
-              color: "#6b7280",
-              padding: "0.5rem 1rem",
-              fontSize: "0.875rem",
-              cursor: "pointer",
-              borderRadius: "4px",
-              marginRight: "0.5rem",
-            }}
-          >
-            Recusar cookies analíticos
-          </button>
-          <button
-            onClick={acceptAnalytics}
-            style={{
-              background: "#047857",
-              border: "none",
-              color: "white",
-              padding: "0.5rem 1rem",
-              fontSize: "0.875rem",
-              cursor: "pointer",
-              borderRadius: "4px",
-              marginLeft: "0.5rem",
-            }}
-          >
-            Aceitar todos
-          </button>
+          <p className="cookie-consent-text">
+            Utilizamos cookies essenciais para o funcionamento do site e, com sua permissão, cookies analíticos (Google Analytics) para entender como a StratumNet é acessada e melhorar nossos serviços. Você pode aceitar ou recusar os cookies de análise.
+          </p>
+
+          <div className="cookie-consent-links">
+            <a href="/politica-privacidade">Política de Privacidade</a>
+            <span>•</span>
+            <a href="/termos-uso">Termos de Uso</a>
+          </div>
         </div>
 
-        <small
-          style={{
-            marginTop: "0.5rem",
-            fontSize: "0.75rem",
-            color: "#6b7280",
-            textAlign: "center",
-          }}
-        >
-          Para mais informações, consulte nossa <a
-            href="/politica-privacidade"
-            style={{ color: "#047857", textDecoration: "underline" }}
+        <div className="cookie-consent-actions">
+          <button
+            type="button"
+            onClick={() => handleConsent(false)}
+            className="cookie-btn cookie-btn-secondary"
           >
-            Política de Privacidade
-          </a>.
-        </small>
+            Recusar
+          </button>
+          <button
+            type="button"
+            onClick={() => handleConsent(true)}
+            className="cookie-btn cookie-btn-primary"
+          >
+            Aceitar
+          </button>
+        </div>
       </div>
     </div>
   );
