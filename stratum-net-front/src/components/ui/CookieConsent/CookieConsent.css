@@ -1,25 +1,26 @@
 .cookie-consent {
   position: fixed;
-  left: 1rem;
-  right: 1rem;
-  bottom: 1rem;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
   z-index: 10020;
   display: flex;
   justify-content: center;
   pointer-events: none;
+  font-family: var(--font-sans);
 }
 
 .cookie-consent-inner {
   width: min(61.25rem, 100%);
-  background-color: var(--bg-card);
-  border: 0.0625rem solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-5) var(--space-6);
   display: flex;
-  align-items: flex-end;
+  align-items: flex-end; /* Alinha os botões na base, como na imagem */
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--space-5);
   pointer-events: auto;
 }
 
@@ -31,98 +32,107 @@
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  font-family: var(--font-heading);
-  font-size: var(--text-md);
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
 }
 
-.cookie-consent-title i {
-  color: var(--text-accent);
+.cookie-consent-title i,
+.cookie-consent-title svg {
+  color: var(--brand); /* Ícone de escudo na cor da marca */
+  font-size: 1.25rem;
 }
 
 .cookie-consent-text {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  line-height: 1.65;
-  max-width: 45rem;
+  font-size: var(--fs-sm);
+  color: var(--sn-gray-700); /* Contraste suave e legível para o corpo de texto */
+  line-height: var(--lh-base);
+  max-width: 44rem;
+  margin: 0;
 }
 
 .cookie-consent-links {
-  margin-top: 0.625rem;
+  margin-top: var(--space-3);
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  font-size: var(--text-xs);
+  font-size: var(--fs-xs);
 }
 
 .cookie-consent-links a {
-  color: var(--text-accent);
+  color: var(--color-link);
   text-decoration: underline;
-  text-underline-offset: 0.1875rem;
-  font-weight: 600;
+  text-underline-offset: 0.25rem;
+  font-weight: var(--fw-semibold);
+  transition: color 0.2s var(--ease);
+}
+
+.cookie-consent-links a:hover {
+  color: var(--color-primary-hover);
 }
 
 .cookie-consent-links span {
-  color: var(--text-secondary);
+  color: var(--color-text-muted);
 }
 
 .cookie-consent-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
   flex-shrink: 0;
 }
 
 .cookie-btn {
   min-height: 2.75rem;
-  padding: 0.625rem 1.25rem;
+  padding: 0.625rem 1.5rem;
   border-radius: var(--radius-pill);
-  font-family: var(--font-heading);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   cursor: pointer;
-  transition: var(--ease);
+  transition: all 0.25s var(--ease);
   white-space: nowrap;
 }
 
+/* Botão "Aceitar" */
 .cookie-btn-primary {
-  background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  border: 0.0625rem solid var(--btn-primary-border);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-primary);
 }
 
 .cookie-btn-primary:hover {
-  background-color: var(--btn-primary-hover-bg);
-  border-color: var(--btn-primary-hover-border);
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
   box-shadow: var(--shadow-sm);
 }
 
+/* Botão "Recusar" */
 .cookie-btn-secondary {
-  background-color: var(--btn-secondary-bg);
-  color: var(--btn-secondary-text);
-  border: 0.0625rem solid var(--btn-secondary-border);
+  background-color: var(--sn-white);
+  color: var(--color-text);
+  border: 1px solid var(--sn-gray-300);
 }
 
 .cookie-btn-secondary:hover {
-  background-color: var(--btn-secondary-hover-bg);
-  color: var(--btn-secondary-hover-text);
-  border-color: var(--btn-secondary-hover-border);
+  background-color: var(--sn-gray-50);
+  border-color: var(--sn-gray-500);
 }
 
 @media (max-width: 48rem) {
   .cookie-consent {
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: 0.75rem;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: var(--space-3);
   }
 
   .cookie-consent-inner {
     flex-direction: column;
     align-items: stretch;
-    padding: 1.125rem 1rem;
-    gap: 1rem;
+    padding: 1.25rem var(--space-4);
+    gap: var(--space-4);
   }
 
   .cookie-consent-actions {
