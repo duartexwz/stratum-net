@@ -94,27 +94,34 @@ export default function FormContato() {
     setEnviando(true);
     setStatus("");
 
-    try {
-      if (webhookUrl) {
-        const response = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!response.ok) throw new Error("Falha no envio via webhook");
-      } else {
-        if (!serviceId || !templateId || !emailUrl) throw new Error("Configuração de e-mail ausente");
-        const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            service_id: serviceId,
-            template_id: templateId,
-            user_id: emailUrl,
-            template_params: payload,
-          }),
-        });
-        if (!response.ok) throw new Error("Falha no envio via e-mail");
+        try {
+      if (!serviceId || !templateId || !emailUrl) {
+        throw new Error("Configuração de e-mail ausente");
+      }
+
+      const emailPromise = fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          service_id: serviceId,
+          template_id: templateId,
+          user_id: emailUrl,
+          template_params: payload,
+        }),
+      });
+
+      const webhookPromise = webhookUrl
+        ? fetch(webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          }).catch(() => null)
+        : Promise.resolve();
+
+      const [emailResponse] = await Promise.all([emailPromise, webhookPromise]);
+
+      if (!emailResponse.ok) {
+        throw new Error("Falha no envio via e-mail");
       }
 
       setStatus("sucesso");
