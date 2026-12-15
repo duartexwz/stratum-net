@@ -1,5 +1,5 @@
-import SectionsPage from "../components/layout/Sections";
-import { useAnalytics } from "../hooks/useAnalytics";
+import SectionsPage from "../../components/layout/Sections";
+import { useAnalytics } from "../../hooks/useAnalytics";
 import "./PoliticaPrivacidade.css";
 
 export default function PoliticaPrivacidade() {

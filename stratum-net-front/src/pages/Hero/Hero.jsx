@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import SectionsPage from "../components/layout/Sections";
-import CardEstatisticas from "../components/ui/CardEstatisticas/CardEstatisticas.jsx";
-import CardEstatico from "../components/ui/CardEstatico/CardEstatico.jsx";
-import LivePanel from "../components/ui/LivePanel/LivePanel.jsx";
+import SectionsPage from "../../components/layout/Sections.jsx";
+import CardEstatisticas from "../../components/ui/CardEstatisticas/CardEstatisticas.jsx";
+import CardEstatico from "../../components/ui/CardEstatico/CardEstatico.jsx";
+import LivePanel from "../../components/ui/LivePanel/LivePanel.jsx";
 import "./Hero.css";
 
 const PALAVRAS = ["conectada.", "protegida.", "monitorada.", "otimizada.", "escalável."];

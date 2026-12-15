@@ -3,7 +3,6 @@ import { useState } from "react";
 const CookieConsent = () => {
   const consentKey = "stratum_net_cookie_consent";
 
-  // Verificar se já existe consentimento guardado
   const getConsent = () => {
     if (typeof window === "undefined") return null;
     try {
@@ -14,7 +13,6 @@ const CookieConsent = () => {
     }
   };
 
-  // null = ainda não decidiu (exibe o modal); true/false = já decidiu
   const [consentGiven, setConsentGiven] = useState(() => {
     const stored = getConsent();
     return stored ? stored.analytics : null;
@@ -28,7 +26,6 @@ const CookieConsent = () => {
       console.error("Erro ao salvar consentimento de cookie:", e);
     }
     setConsentGiven(true);
-    // Re-render after setting consent
     window.location.reload();
   };
 
@@ -40,11 +37,9 @@ const CookieConsent = () => {
       console.error("Erro ao salvar consentimento de cookie:", e);
     }
     setConsentGiven(false);
-    // Re-render after setting consent
     window.location.reload();
   };
 
-  // Se já tem consentimento, não mostrar o modal
   if (consentGiven !== null) {
     return null;
   }

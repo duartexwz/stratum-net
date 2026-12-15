@@ -31,12 +31,12 @@ export default function Feedback() {
   const [mostrarTodos, setMostrarTodos] = useState(false);
   const [selecionado, setSelecionado] = useState(0);
 
-  const avaliacoes = feedback.filter((item) => item.avaliacao || item.estrelas);
+  const avaliacoes = feedback.filter((item) => item.avaliacao != null || item.estrelas != null);
   const mediaNotas = avaliacoes.length > 0
-    ? (avaliacoes.reduce((acc, item) => acc + (item.avaliacao || item.estrelas || 5), 0) / avaliacoes.length)
+    ? (avaliacoes.reduce((acc, item) => acc + (item.avaliacao != null ? item.avaliacao : item.estrelas), 0) / avaliacoes.length)
         .toFixed(1)
         .replace(".", ",")
-    : "4,9";
+    : "0,0";
 
   const exibidos = mostrarTodos ? feedback : feedback.slice(0, 3);
   const destaque = feedback[Math.min(selecionado, Math.max(feedback.length - 1, 0))];

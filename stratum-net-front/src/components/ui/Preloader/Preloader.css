@@ -1,3 +1,8 @@
 .preloader-word-accent {
   color: var(--mint);
 }
+
+.preloader-inner img{
+  max-width: 200px;
+  border-radius: 50px;
+}

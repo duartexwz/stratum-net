@@ -1,5 +1,5 @@
 import Navbar from "./components/layout/NavBar/Navbar.jsx";
-import HeroPage from "./pages/Hero.jsx";
+import HeroPage from "./pages/Hero/Hero.jsx";
 import SectionServicos from "./components/sections/Servicos/Servicos.jsx";
 import ComoTrabalhamos from "./components/sections/ComoTrabalhamos/ComoTrabalhamos.jsx";
 import Feedback from "./components/sections/Feedbacks/Feedback.jsx";
@@ -13,6 +13,7 @@ import BrandsMarquee from "./components/ui/Marquee/BrandsMarquee.jsx";
 import useReveal from "./hooks/useReveal.js";
 import dadosSite from "./data/stratumNet.json";
 import logo from "./assets/LogoMarca.jpg";
+import CookieConsent from "./components/ui/CookieConsent/CookieConsent.jsx";
 
 const NAV_FOOTER = [
   { label: "Home", href: "#home" },
