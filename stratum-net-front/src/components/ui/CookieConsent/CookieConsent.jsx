@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState } from "react";
 
 const CookieConsent = () => {
   const consentKey = "stratum_net_cookie_consent";
@@ -14,10 +14,11 @@ const CookieConsent = () => {
     }
   };
 
-  const [consentGiven, setConsentGiven] = (() => {
+  // null = ainda não decidiu (exibe o modal); true/false = já decidiu
+  const [consentGiven, setConsentGiven] = useState(() => {
     const stored = getConsent();
-    return stored ? stored.analytics : false;
-  })();
+    return stored ? stored.analytics : null;
+  });
 
   const acceptAnalytics = () => {
     const data = { analytics: true, timestamp: new Date().toISOString() };

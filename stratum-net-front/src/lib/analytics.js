@@ -13,24 +13,21 @@
  * 3. Após configurar, faça um novo deploy no Vercel.
  *
  * ⚠️ CONSENTIMENTO DE COOKIES:
- * Este módulo respeita a escolha do usuário sobre cookies analíticos.
- * O consentimento é armazenado em localStorage com a chave "stratum_net_cookie_consent".
- * Se o usuário negar consentimento analítico, o pageview e eventos não serão enviados.
+ * O gtag.js só é carregado após o usuário dar consentimento explícito para cookies
+ * analíticos (o consentimento fica em localStorage com a chave "stratum_net_cookie_consent").
+ * Se não houver VITE_GA_MEASUREMENT_ID válido, nada é carregado e nenhum cookie é definido.
  *
- * Substitua "G-XXXXXXXXXX" pelo ID real da sua propriedade GA4.
- * Se não especificar VITE_GA_COOKIE_DOMAIN, usará "auto" (padrão do GA4).
+ * Substitua "G-XXXXXXXXXX" pelo ID real da sua propriedade GA4 no Vercel.
  */
 
-export const GA_MEASUREMENT_ID =
-  import.meta.env.VITE_GA_MEASUREMENT_ID || "G-XXXXXXXXXX";
+export const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || "";
+export const GA_COOKIE_DOMAIN = import.meta.env.VITE_GA_COOKIE_DOMAIN || "auto";
 
-export const GA_COOKIE_DOMAIN =
-  import.meta.env.VITE_GA_COOKIE_DOMAIN || "auto";
+let gtagIniciado = false;
 
 /**
  * Verifica se o usuário deu consentimento para cookies analíticos.
- * Retorna true se não houver registro de consentimento (para compatibilidade com páginas
- * que podem ser carregadas antes do modal ser exibido) ou se o consentimento for true.
+ * Retorna true se não houver registro de consentimento (compatibilidade) ou se analytics for true.
  * Retorna false apenas se o usuário explicitamente recusou analytics.
  */
 const checkAnalyticsConsent = () => {
@@ -49,20 +46,51 @@ const checkAnalyticsConsent = () => {
 };
 
 /**
+ * Carrega o gtag.js dinamicamente apenas quando há consentimento e um ID de medição válido.
+ * Assim nenhum cookie do Google Analytics é definido antes do consentimento do usuário.
+ */
+const iniciarGtag = () => {
+  if (gtagIniciado || typeof window === "undefined") return;
+
+  const id = GA_MEASUREMENT_ID;
+  if (!id || !id.startsWith("G-")) return; // Ignora ID inválido ou placeholder (ex: G-XXXXXXXXXX)
+  if (!checkAnalyticsConsent()) return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
+  gtagIniciado = true;
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+  document.head.appendChild(script);
+
+  script.onload = () => {
+    window.gtag("js", new Date());
+    const config =
+      GA_COOKIE_DOMAIN && GA_COOKIE_DOMAIN !== "auto"
+        ? { cookie_domain: GA_COOKIE_DOMAIN }
+        : undefined;
+    window.gtag("config", id, config);
+  };
+};
+
+/**
  * Envia um pageview para o GA4. Chamado a cada mudança de rota na SPA.
+ * Só carrega/envia o gtag se o usuário consentir e houver ID de medição válido.
  */
 export const pageview = (path) => {
-  // Só envia pageview se o usuário consentir analytics
-  if (typeof window.gtag === "function" && checkAnalyticsConsent()) {
-    const config = {
-      page_path: path,
-    };
+  if (!checkAnalyticsConsent()) return;
 
-    // Adiciona cookie_domain se for diferente de "auto" ou se estiver configurado
+  iniciarGtag();
+
+  if (typeof window.gtag === "function") {
+    const config = { page_path: path };
     if (GA_COOKIE_DOMAIN && GA_COOKIE_DOMAIN !== "auto") {
       config.cookie_domain = GA_COOKIE_DOMAIN;
     }
-
     window.gtag("config", GA_MEASUREMENT_ID, config);
   }
 };
@@ -70,14 +98,18 @@ export const pageview = (path) => {
 /**
  * Envia um evento personalizado para o GA4.
  * Exemplo: event({ action: "orcamento", category: "cta", label: "hero" })
- * Este evento só será enviado se o usuário consentir analytics.
+ * Só será enviado se o usuário consentir e houver ID de medição válido.
  */
 export const event = ({ action, category, label, value }) => {
-  if (typeof window.gtag === "function" && checkAnalyticsConsent()) {
+  if (!checkAnalyticsConsent()) return;
+
+  iniciarGtag();
+
+  if (typeof window.gtag === "function") {
     window.gtag("event", action, {
       event_category: category,
       event_label: label,
-      value: value,
+      value,
     });
   }
 };
