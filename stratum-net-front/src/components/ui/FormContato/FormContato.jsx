@@ -43,10 +43,17 @@ export default function FormContato() {
       novosErros.nome = "Digite pelo menos nome e sobrenome.";
     }
 
+    const ddd = Number(numeroLimpo.slice(0, 2));
+    const primeiroDigito = numeroLimpo[2];
+    const todosIguais = /^(\d)\1+$/.test(numeroLimpo);
+    const dddValido = ddd >= 11 && ddd <= 99 && ddd % 10 !== 0;
+    const celularValido = numeroLimpo.length === 11 && primeiroDigito === "9";
+    const fixoValido = numeroLimpo.length === 10 && ["2", "3", "4", "5"].includes(primeiroDigito);
+
     if (!numeroLimpo) {
       novosErros.telefone = "Informe um telefone ou WhatsApp.";
-    } else if (numeroLimpo.length < 10) {
-      novosErros.telefone = "Digite um número válido com DDD.";
+    } else if (todosIguais || !dddValido || (!celularValido && !fixoValido)) {
+      novosErros.telefone = "Digite um DDD + número válido (ex: (61) 99999-9999).";
     }
 
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
